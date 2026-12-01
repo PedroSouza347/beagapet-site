@@ -23,7 +23,7 @@ O site é voltado para tutores que procuram **creche canina**, **hospedagem** e 
 ## Informações da loja
 
 - **Endereço:** R. Campina Verde, 905 – Salgado Filho, Belo Horizonte – MG, 30550-340
-- **Telefone:** (31) 3309-1074
+- **Telefone e WhatsApp:** (31) 3309-1074
 - **Instagram:** [@beagapet](https://www.instagram.com/beagapet/)
 - **Loja:** segunda a sábado, das 8h às 18h (domingo fechado)
 - **Entrega e retirada:** segunda a sábado, das 9h às 17h
@@ -74,6 +74,7 @@ e acessar `http://localhost:5500`.
 Todo o conteúdo fica no `index.html`. Os pontos mais comuns:
 
 - **Logo:** salve a imagem como `logo.png` na raiz do projeto. Ela aparece automaticamente no topo e no rodapé; enquanto não existir, é mostrado um ícone de patinha.
+- **WhatsApp:** todos os botões de agendamento abrem o WhatsApp (`https://wa.me/553133091074`) com uma mensagem pronta para cada serviço (creche, hospedagem, banho ou agendamento geral). Para trocar o número, substitua `553133091074` em todos os links `wa.me`. O texto da mensagem fica depois de `?text=`, codificado para URL.
 - **Telefone:** procure por `3309-1074` e `tel:+553133091074` e troque em todos os lugares.
 - **Horários:** edite a lista `<ul class="dias">` na seção *Horários*. Se mudar o horário de abertura ou fechamento, ajuste também os números `480` (8h) e `1080` (18h), em minutos, no script do final da página.
 - **Fotos:** substitua os arquivos em `fotos/` mantendo o mesmo nome, ou troque o `src` das imagens.
