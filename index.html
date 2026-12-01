@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beagá Pet · Creche canina, hospedagem e banho &amp; tosa no Salgado Filho, BH</title>
+<meta name="description" content="Beagá Pet: creche canina, hospedagem e banho e tosa no Salgado Filho, Belo Horizonte. Nota 4,9 no Google. Seg a sáb, 8h às 18h. (31) 3309-1074.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Cores da logo Beagá Pet */
+    --laranja:#F08C30; --laranja-escuro:#D9701A; --laranja-claro:#FDEBDA;
+    --roxo:#6E4E7E;    --roxo-escuro:#3F2A4F;    --lilas:#E9DFF0;
+    --creme:#FFF9F3;   --branco:#fff;            --texto:#3F2A4F; --cinza:#6F6478;
+    --raio:24px;
+    --sombra:0 18px 40px -18px rgba(63,42,79,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--texto);background:var(--creme);line-height:1.65;overflow-x:clip}
+  h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.1;color:var(--roxo-escuro)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .container{width:min(1160px,92%);margin-inline:auto}
+
+  /* ===== Botões ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:1.02rem;transition:transform .15s,box-shadow .15s,background .15s;border:2px solid transparent}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px;fill:currentColor}
+  .btn-laranja{background:var(--laranja);color:#fff;box-shadow:0 10px 24px -10px rgba(240,140,48,.8)}
+  .btn-laranja:hover{background:var(--laranja-escuro)}
+  .btn-roxo{background:var(--roxo);color:#fff}
+  .btn-roxo:hover{background:var(--roxo-escuro)}
+  .btn-contorno{border-color:var(--roxo);color:var(--roxo);background:transparent}
+  .btn-contorno:hover{background:var(--roxo);color:#fff}
+
+  /* ===== Topo ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,249,243,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(110,78,126,.1)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .marca{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+  .marca-logo{width:46px;height:46px;border-radius:50%;background:var(--laranja);border:3px solid var(--roxo);display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+  .marca-logo img{width:100%;height:100%;object-fit:cover}
+  .marca-logo svg{width:24px;height:24px;fill:#fff}
+  .marca span{font-family:'Baloo 2';font-weight:800;font-size:1.5rem;color:var(--roxo-escuro);white-space:nowrap}
+  .marca span b{color:var(--laranja)}
+  nav ul{display:flex;gap:.2rem;list-style:none}
+  nav a{display:block;padding:.5rem .85rem;border-radius:999px;text-decoration:none;font-weight:700;color:var(--roxo);white-space:nowrap;transition:background .2s}
+  nav a:hover{background:var(--lilas)}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:.3rem}
+  .menu-btn svg{width:30px;height:30px;fill:var(--roxo)}
+
+  /* ===== Hero ===== */
+  .hero{padding:4.5rem 0 5rem;position:relative;overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-120px;border-radius:50%;background:var(--laranja-claro);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+  .etiqueta{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--lilas);padding:.4rem .95rem;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--roxo);box-shadow:0 6px 16px -10px rgba(63,42,79,.4);margin-bottom:1.3rem}
+  .etiqueta .estrelas{color:var(--laranja);letter-spacing:1px}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:800;margin-bottom:1.1rem}
+  .hero h1 em{font-style:normal;color:var(--laranja)}
+  .hero .lead{font-size:1.2rem;color:var(--cinza);max-width:40ch;margin-bottom:1.6rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+  .chips a{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1rem;border-radius:14px;background:#fff;text-decoration:none;font-weight:800;color:var(--roxo-escuro);box-shadow:0 8px 20px -14px rgba(63,42,79,.6);border:1px solid var(--lilas);transition:border-color .2s,transform .2s}
+  .chips a:hover{border-color:var(--laranja);transform:translateY(-2px)}
+  .chips svg{width:20px;height:20px;fill:var(--laranja)}
+  .hero-acoes{display:flex;flex-wrap:wrap;gap:.9rem}
+
+  .colagem{position:relative;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:1rem;height:540px}
+  .colagem figure{border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);position:relative;border:6px solid #fff}
+  .colagem img{width:100%;height:100%;object-fit:cover}
+  .colagem .f1{grid-row:1/3}
+  .colagem figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);padding:.3rem .75rem;border-radius:999px;font-weight:800;font-size:.85rem;color:var(--roxo-escuro)}
+  .selo-status{position:absolute;left:-22px;top:28px;z-index:3;background:#fff;border-radius:16px;padding:.7rem 1rem;box-shadow:var(--sombra);display:flex;align-items:center;gap:.7rem;font-weight:800}
+  .selo-status small{display:block;font-weight:600;color:var(--cinza);font-size:.8rem;line-height:1.2}
+  .ponto{width:12px;height:12px;border-radius:50%;background:#2fb36d;box-shadow:0 0 0 4px rgba(47,179,109,.2);flex-shrink:0}
+  .ponto.fechado{background:#d9534f;box-shadow:0 0 0 4px rgba(217,83,79,.2)}
+
+  /* Faixa de confiança */
+  .confianca{background:var(--roxo-escuro);color:#fff}
+  .confianca .container{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.6rem 0}
+  .confianca .item{display:flex;align-items:center;gap:.8rem}
+  .confianca svg{width:34px;height:34px;fill:var(--laranja);flex-shrink:0}
+  .confianca strong{display:block;font-family:'Baloo 2';font-size:1.25rem;line-height:1.1}
+  .confianca span{font-size:.9rem;opacity:.8}
+
+  /* ===== Seções ===== */
+  section{padding:6rem 0}
+  .titulo{max-width:680px;margin:0 auto 3.2rem;text-align:center}
+  .titulo small{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);font-size:.85rem;margin-bottom:.6rem}
+  .titulo h2{font-size:clamp(2rem,4.2vw,3rem)}
+  .titulo h2 em{font-style:normal;color:var(--laranja)}
+  .titulo p{margin-top:.9rem;font-size:1.1rem;color:var(--cinza)}
+
+  /* Serviços */
+  .servico{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;margin-bottom:5.5rem;scroll-margin-top:90px}
+  .servico:last-child{margin-bottom:0}
+  .servico.inverte .servico-foto{order:2}
+  .servico-foto{position:relative;isolation:isolate}
+  .servico-foto .moldura{border-radius:32px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:var(--sombra)}
+  .servico-foto img{width:100%;height:100%;object-fit:cover}
+  .servico-foto::before{content:"";position:absolute;right:-18px;bottom:-18px;width:60%;height:60%;border-radius:32px;background:var(--c,var(--laranja-claro));z-index:-1}
+  .servico-icone{width:58px;height:58px;border-radius:18px;background:var(--laranja);display:grid;place-items:center;margin-bottom:1rem}
+  .servico-icone svg{width:30px;height:30px;fill:#fff}
+  .servico.roxo .servico-icone{background:var(--roxo)}
+  .servico h3{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:.5rem}
+  .servico .resumo{font-size:1.15rem;color:var(--cinza);margin-bottom:1.3rem}
+  .lista{list-style:none;display:grid;gap:.7rem;margin-bottom:1.6rem}
+  .lista li{display:flex;gap:.7rem;align-items:flex-start;font-weight:700}
+  .lista li::before{content:"";flex-shrink:0;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--laranja-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D9701A' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/16px no-repeat}
+  .servico.roxo .lista li::before{background-color:var(--lilas)}
+  .para-quem{background:#fff;border-left:4px solid var(--laranja);border-radius:12px;padding:.8rem 1rem;margin-bottom:1.6rem;font-weight:600;color:var(--cinza)}
+  .para-quem b{color:var(--roxo-escuro)}
+  .servico.roxo .para-quem{border-color:var(--roxo)}
+
+  /* Como funciona */
+  .como{background:#fff}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;counter-reset:passo}
+  .passo{background:var(--creme);border-radius:var(--raio);padding:2.2rem 1.8rem 2rem;position:relative;border:1px solid rgba(110,78,126,.08)}
+  .passo::before{counter-increment:passo;content:counter(passo);position:absolute;top:-22px;left:1.8rem;width:46px;height:46px;border-radius:50%;background:var(--laranja);color:#fff;font-family:'Baloo 2';font-weight:800;font-size:1.4rem;display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(240,140,48,.9)}
+  .passo h3{font-size:1.45rem;margin:.6rem 0 .4rem}
+  .passo p{color:var(--cinza)}
+
+  /* Por que a Beagá */
+  .porque-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:center}
+  .porque-foto{border-radius:32px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/5;max-height:580px}
+  .porque-foto img{width:100%;height:100%;object-fit:cover}
+  .porque-texto h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:1rem}
+  .porque-texto h2 em{font-style:normal;color:var(--laranja)}
+  .porque-texto>p{font-size:1.12rem;color:var(--cinza);margin-bottom:1.8rem}
+  .pilares{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .pilar{background:#fff;border-radius:20px;padding:1.2rem 1.3rem;box-shadow:0 10px 30px -20px rgba(63,42,79,.5)}
+  .pilar svg{width:30px;height:30px;fill:var(--laranja);margin-bottom:.4rem}
+  .pilar:nth-child(even) svg{fill:var(--roxo)}
+  .pilar h3{font-size:1.3rem}
+  .pilar p{font-size:.95rem;color:var(--cinza);line-height:1.45}
+  .depoimento{margin-top:1.4rem;display:flex;align-items:center;gap:1rem;background:var(--roxo);color:#fff;border-radius:20px;padding:1.1rem 1.3rem}
+  .depoimento strong{font-family:'Baloo 2';font-size:2rem;line-height:1;color:var(--laranja);white-space:nowrap}
+  .depoimento span{font-weight:700}
+
+  /* Galeria */
+  .galeria{background:var(--lilas)}
+  .fotos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:1rem}
+  .fotos figure{border-radius:20px;overflow:hidden;position:relative}
+  .fotos figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);padding:.3rem .8rem;border-radius:999px;font-weight:800;font-size:.85rem;color:var(--roxo-escuro);box-shadow:0 6px 14px -8px rgba(63,42,79,.6)}
+  .fotos figure:nth-child(1),.fotos figure:nth-child(4){grid-row:span 2}
+  .fotos img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .fotos figure:hover img{transform:scale(1.05)}
+
+  /* Horários */
+  .horarios-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start}
+  .cartao{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:2rem}
+  .cartao h3{font-size:1.55rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+  .cartao h3 svg{width:28px;height:28px;fill:var(--laranja)}
+  .dias{list-style:none}
+  .dias li{display:flex;justify-content:space-between;padding:.75rem .8rem;border-bottom:1px dashed #E3D6EA;font-weight:700}
+  .dias li:last-child{border-bottom:0}
+  .dias li.hoje{background:var(--laranja-claro);border-radius:12px;border-bottom-color:transparent}
+  .dias li.hoje span:first-child::after{content:" · hoje";color:var(--laranja-escuro);font-weight:800}
+  .dias .fechado-txt{color:#c8423b}
+  .aviso{font-size:.92rem;color:var(--cinza);margin-top:1rem}
+  .extras{display:grid;gap:1.2rem}
+  .extra{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:1.5rem 1.6rem;display:flex;gap:1rem;align-items:flex-start}
+  .extra .ic{width:50px;height:50px;border-radius:14px;background:var(--laranja-claro);display:grid;place-items:center;flex-shrink:0}
+  .extra .ic svg{width:26px;height:26px;fill:var(--laranja-escuro)}
+  .extra.roxo .ic{background:var(--lilas)} .extra.roxo .ic svg{fill:var(--roxo)}
+  .extra h3{font-size:1.3rem}
+  .extra p{color:var(--cinza);font-weight:600}
+
+  /* CTA */
+  .cta{padding:0 0 6rem}
+  .cta-caixa{background:var(--laranja);border-radius:36px;padding:3.2rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;color:#fff;position:relative;overflow:hidden}
+  .cta-caixa::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.12);right:-90px;top:-120px}
+  .cta-caixa h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.7rem)}
+  .cta-caixa p{font-size:1.1rem;opacity:.95;margin-top:.5rem}
+  .cta-acoes{display:flex;flex-direction:column;gap:.8rem;position:relative;z-index:1}
+  .btn-branco{background:#fff;color:var(--laranja-escuro)}
+  .btn-vazado{border-color:#fff;color:#fff}
+  .btn-vazado:hover{background:#fff;color:var(--laranja-escuro)}
+
+  /* Contato */
+  .contato{background:#fff}
+  .contato-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:stretch}
+  .canais{display:grid;gap:1rem;align-content:start}
+  .canal{display:flex;align-items:center;gap:1rem;background:var(--creme);border-radius:20px;padding:1.2rem 1.3rem;text-decoration:none;transition:transform .2s,box-shadow .2s;border:1px solid rgba(110,78,126,.08)}
+  .canal:hover{transform:translateX(4px);box-shadow:var(--sombra)}
+  .canal .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex-shrink:0;background:var(--laranja)}
+  .canal:nth-child(2) .ic{background:var(--roxo)}
+  .canal .ic svg{width:28px;height:28px;fill:#fff}
+  .canal small{display:block;color:var(--cinza);font-weight:700}
+  .canal strong{font-size:1.1rem;color:var(--roxo-escuro)}
+  .mapa{border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);min-height:380px}
+  .mapa iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+  /* Rodapé */
+  footer{background:var(--roxo-escuro);color:#E9DFF0;padding:3rem 0 2rem}
+  .rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:center}
+  footer .marca span{color:#fff}
+  footer p{opacity:.85}
+  footer small{display:block;text-align:center;margin-top:2rem;opacity:.6}
+
+  /* Botão de ligar fixo */
+  .flutuante{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--laranja);display:grid;place-items:center;box-shadow:0 10px 26px -6px rgba(240,140,48,.8);transition:transform .2s}
+  .flutuante:hover{transform:scale(1.08)}
+  .flutuante svg{width:28px;height:28px;fill:#fff}
+
+  /* Aparecer ao rolar */
+  .surge{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+  .surge.visivel{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.surge{opacity:1;transform:none}}
+
+  /* Responsivo */
+  @media (max-width:1080px){ .nav>.btn{display:none} }
+  @media (max-width:960px){
+    .hero-grid,.servico,.porque-grid,.horarios-grid,.contato-grid,.cta-caixa{grid-template-columns:1fr}
+    .servico.inverte .servico-foto{order:0}
+    .colagem{height:440px}
+    .confianca .container{grid-template-columns:repeat(2,1fr)}
+    .passos{grid-template-columns:1fr;gap:2.4rem}
+    .fotos{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+    .porque-foto{max-height:420px}
+  }
+  @media (max-width:860px){
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--creme);padding:.6rem 4%;border-bottom:1px solid var(--lilas);box-shadow:0 20px 30px -20px rgba(63,42,79,.4)}
+    nav ul.aberto{display:flex}
+  }
+  @media (max-width:560px){
+    .hero{padding-top:2.5rem}
+    .colagem{height:360px;gap:.6rem}
+    .selo-status{left:8px;top:8px}
+    .confianca .container{grid-template-columns:1fr}
+    .pilares{grid-template-columns:1fr}
+    .cta-caixa{padding:2.2rem 1.6rem}
+    section{padding:4.5rem 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pata" viewBox="0 0 24 24"><path d="M12 13c-2.8 0-6 3.1-6 5.6C6 20.3 7.3 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.7 0 3-.7 3-2.4 0-2.5-3.2-5.6-6-5.6zM6.2 12.4c1.3-.5 1.7-2.2 1-3.8-.7-1.6-2.3-2.5-3.6-2-1.3.5-1.7 2.2-1 3.8.7 1.6 2.3 2.5 3.6 2zm3.6-3.1c1.6 0 2.8-1.6 2.8-3.6S11.4 2 9.8 2 7 3.6 7 5.7s1.2 3.6 2.8 3.6zm4.4 0c1.6 0 2.8-1.6 2.8-3.6S15.8 2 14.2 2s-2.8 1.6-2.8 3.7 1.2 3.6 2.8 3.6zm6.2-2.7c-1.3-.5-2.9.4-3.6 2-.7 1.6-.3 3.3 1 3.8 1.3.5 2.9-.4 3.6-2 .7-1.6.3-3.3-1-3.8z"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.4 16 1.3C14.3 1.2 9.7 1.2 8 1.3 6.4 1.4 5 1.7 3.8 2.9S2.2 5.5 2.1 7.1C2 8.8 2 13.2 2.1 14.9c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.3 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.1.1-7.8zm-2.2 9.9a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.8.4s-4.5.1-5.8-.4A3.3 3.3 0 0 1 4.3 17c-.5-1.3-.4-4.4-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.8-.4s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.8s.1 4.5-.4 5.8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></symbol>
+  <symbol id="i-saude" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM6 4.6a1 1 0 0 0-1.4 1.4l1.1 1.1a1 1 0 0 0 1.4-1.4L6 4.6zm12.4 12.4a1 1 0 0 0-1.4 1.4l1.1 1.1a1 1 0 0 0 1.4-1.4l-1.1-1.1zM19.4 6a1 1 0 0 0-1.4-1.4l-1.1 1.1a1 1 0 0 0 1.4 1.4L19.4 6zM7.1 18.4a1 1 0 0 0-1.4-1.4l-1.1 1.1a1 1 0 0 0 1.4 1.4l1.1-1.1z"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 2s-7 7.6-7 12.5A7 7 0 0 0 19 14.5C19 9.6 12 2 12 2zm-1 17a4.5 4.5 0 0 1-4-4.5h2a2.5 2.5 0 0 0 2 2.5v2z"/></symbol>
+  <symbol id="i-tesoura" viewBox="0 0 24 24"><path d="M9.6 8.1c.3-.6.4-1.3.4-2.1a4 4 0 1 0-4 4c.8 0 1.5-.1 2.1-.4L10.5 12l-2.4 2.4A4 4 0 0 0 6 14a4 4 0 1 0 4 4c0-.8-.1-1.5-.4-2.1L12 13.5l7 7h3v-1L9.6 8.1zM6 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6-7.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zM19 3l-6 6 2 2 7-7V3h-3z"/></symbol>
+  <symbol id="i-caminhao" viewBox="0 0 24 24"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4zM6 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm13.5-9 2 2.5H17V9.5h2.5zM18 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
+  <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M18 6h-2a4 4 0 0 0-8 0H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6-2a2 2 0 0 1 2 2h-4a2 2 0 0 1 2-2zm6 16H6V8h2v2h2V8h4v2h2V8h2v12z"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></symbol>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="marca">
+      <div class="marca-logo"><img src="logo.png" alt="Logo Beagá Pet" onerror="this.outerHTML='<svg viewBox=&quot;0 0 24 24&quot;><use href=&quot;#i-pata&quot;/></svg>'"></div>
+      <span>Beagá <b>Pet</b></span>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('aberto')">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+      <ul id="menu" onclick="this.classList.remove('aberto')">
+        <li><a href="#creche">Creche</a></li>
+        <li><a href="#hospedagem">Hospedagem</a></li>
+        <li><a href="#banho">Banho &amp; Tosa</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>(31) 3309-1074</a>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <div class="etiqueta"><span class="estrelas">★★★★★</span> 4,9 no Google · 170 avaliações</div>
+      <h1>Seu cão bem cuidado <em>enquanto você não está.</em></h1>
+      <p class="lead">Creche canina, hospedagem e banho &amp; tosa no Salgado Filho, em BH. Um espaço feito para o seu pet brincar, descansar e voltar pra casa feliz.</p>
+      <div class="chips">
+        <a href="#creche"><svg><use href="#i-sol"/></svg>Creche canina</a>
+        <a href="#hospedagem"><svg><use href="#i-casa"/></svg>Hospedagem</a>
+        <a href="#banho"><svg><use href="#i-gota"/></svg>Banho &amp; Tosa</a>
+      </div>
+      <div class="hero-acoes">
+        <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>Agendar pelo telefone</a>
+        <a href="#servicos" class="btn btn-contorno">Conhecer os serviços</a>
+      </div>
+    </div>
+
+    <div class="colagem">
+      <div class="selo-status"><span class="ponto" id="ponto"></span><div><span id="status">Verificando…</span><small id="status-sub">Seg a sáb · 8h às 18h</small></div></div>
+      <figure class="f1"><img src="fotos/parquinho.jpg" alt="Cachorro feliz no parquinho da creche" style="object-position:50% 62%"><figcaption>Hora do recreio</figcaption></figure>
+      <figure class="f2"><img src="fotos/bolinha.jpg" alt="Border collie brincando com bolinha no pátio" style="object-position:50% 50%"></figure>
+      <figure class="f3"><img src="fotos/dupla.jpg" alt="Spitz e shih tzu de banho tomado" style="object-position:50% 45%"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONFIANÇA ===== -->
+<div class="confianca">
+  <div class="container">
+    <div class="item"><svg><use href="#i-estrela"/></svg><div><strong>4,9 no Google</strong><span>mais de 170 avaliações</span></div></div>
+    <div class="item"><svg><use href="#i-escudo"/></svg><div><strong>Espaço seguro</strong><span>área própria para os cães</span></div></div>
+    <div class="item"><svg><use href="#i-relogio"/></svg><div><strong>Seg a sáb</strong><span>das 8h às 18h</span></div></div>
+    <div class="item"><svg><use href="#i-pin"/></svg><div><strong>Salgado Filho</strong><span>Belo Horizonte – MG</span></div></div>
+  </div>
+</div>
+
+<!-- ===== SERVIÇOS ===== -->
+<section id="servicos">
+  <div class="container">
+    <div class="titulo">
+      <small>Nossos serviços</small>
+      <h2>Tudo o que seu cão precisa, <em>num só lugar</em></h2>
+      <p>Seja para o dia a dia, para uma viagem ou para aquele banho caprichado, a gente cuida do seu pet como se fosse da família.</p>
+    </div>
+
+    <!-- Creche -->
+    <article class="servico surge" id="creche">
+      <div class="servico-foto" style="--c:var(--laranja-claro)">
+        <div class="moldura"><img src="fotos/bolinha.jpg" alt="Cão brincando com bolinha na creche" style="object-position:50% 48%"></div>
+      </div>
+      <div>
+        <div class="servico-icone"><svg><use href="#i-sol"/></svg></div>
+        <h3>Creche canina</h3>
+        <p class="resumo">Enquanto você trabalha, seu cão passa o dia brincando, gastando energia e fazendo amigos. No fim do dia, ele volta pra casa cansado e feliz.</p>
+        <ul class="lista">
+          <li>Pátio com brinquedos e área para brincar</li>
+          <li>Convivência com outros cães, sempre com acompanhamento</li>
+          <li>Momentos de descanso ao longo do dia</li>
+          <li>Menos tédio e menos bagunça em casa</li>
+        </ul>
+        <p class="para-quem"><b>Ideal para</b> quem trabalha fora e não quer deixar o cão sozinho o dia todo.</p>
+        <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>Quero conhecer a creche</a>
+      </div>
+    </article>
+
+    <!-- Hospedagem -->
+    <article class="servico inverte roxo surge" id="hospedagem">
+      <div class="servico-foto" style="--c:var(--lilas)">
+        <div class="moldura"><img src="fotos/soneca.jpg" alt="Cão descansando na caminha da hospedagem" style="object-position:50% 45%"></div>
+      </div>
+      <div>
+        <div class="servico-icone"><svg><use href="#i-casa"/></svg></div>
+        <h3>Hospedagem</h3>
+        <p class="resumo">Vai viajar? Seu cão fica com quem entende do assunto, num ambiente seguro, com rotina, companhia e muito carinho.</p>
+        <ul class="lista">
+          <li>Caminha confortável para descansar</li>
+          <li>Rotina respeitada: alimentação e horários</li>
+          <li>Brincadeiras e companhia durante a estadia</li>
+          <li>Equipe que conhece o jeitinho de cada cão</li>
+        </ul>
+        <p class="para-quem"><b>Ideal para</b> viagens, mudanças, feriados ou qualquer imprevisto.</p>
+        <a href="tel:+553133091074" class="btn btn-roxo"><svg><use href="#i-fone"/></svg>Reservar hospedagem</a>
+      </div>
+    </article>
+
+    <!-- Banho e tosa -->
+    <article class="servico surge" id="banho">
+      <div class="servico-foto" style="--c:var(--laranja-claro)">
+        <div class="moldura"><img src="fotos/dupla.jpg" alt="Spitz e shih tzu de banho tomado" style="object-position:50% 40%"></div>
+      </div>
+      <div>
+        <div class="servico-icone"><svg><use href="#i-gota"/></svg></div>
+        <h3>Banho &amp; Tosa</h3>
+        <p class="resumo">Banho caprichado, pelagem bem cuidada e aquele cheirinho bom. Seu cão sai limpo, bonito e confortável.</p>
+        <ul class="lista">
+          <li>Banho com produtos adequados para cada pelagem</li>
+          <li>Secagem e escovação</li>
+          <li>Tosa higiênica ou completa, do jeito que você preferir</li>
+          <li>Dá pra combinar com a creche: ele brinca e volta de banho tomado</li>
+        </ul>
+        <p class="para-quem"><b>Ideal para</b> manter a higiene em dia e o pet sempre bonito.</p>
+        <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>Agendar banho</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== COMO FUNCIONA ===== -->
+<section class="como">
+  <div class="container">
+    <div class="titulo">
+      <small>Primeira vez?</small>
+      <h2>É simples deixar seu cão <em>com a gente</em></h2>
+    </div>
+    <div class="passos">
+      <div class="passo surge"><h3>Fale com a gente</h3><p>Ligue ou mande um direct no Instagram. Contamos como funcionam a creche, a hospedagem e o banho, e tiramos suas dúvidas.</p></div>
+      <div class="passo surge"><h3>Agende o dia</h3><p>Combine a melhor data. Traga seu cão e conte sobre a rotina, a alimentação e o jeitinho dele.</p></div>
+      <div class="passo surge"><h3>Fique tranquilo</h3><p>Seu pet fica em boas mãos. Na hora de buscar, ele volta pra casa cuidado, limpinho e feliz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POR QUE A BEAGÁ ===== -->
+<section id="sobre">
+  <div class="container porque-grid">
+    <div class="porque-foto surge"><img src="fotos/shrek.jpg" alt="Shrek, cliente da Beagá Pet, sorrindo" style="object-position:50% 40%"></div>
+    <div class="porque-texto surge">
+      <div class="titulo" style="text-align:left;margin:0 0 .4rem"><small>Por que a Beagá Pet</small></div>
+      <h2>Um espaço pet completo, especializado em <em>bem-estar</em></h2>
+      <p>Na Beagá Pet, cada cão é tratado com atenção e paciência. Nosso dia a dia é feito de quatro pilares:</p>
+      <div class="pilares">
+        <div class="pilar"><svg><use href="#i-coracao"/></svg><h3>Cuidado</h3><p>Atenção ao jeitinho e à rotina de cada pet.</p></div>
+        <div class="pilar"><svg><use href="#i-saude"/></svg><h3>Saúde</h3><p>Bem-estar em primeiro lugar e higiene caprichada.</p></div>
+        <div class="pilar"><svg><use href="#i-sol"/></svg><h3>Diversão</h3><p>Brincadeira e gasto de energia na medida certa.</p></div>
+        <div class="pilar"><svg><use href="#i-tesoura"/></svg><h3>Estética</h3><p>Banho e tosa para sair lindo e cheiroso.</p></div>
+      </div>
+      <div class="depoimento"><strong>4,9★</strong><span>É a nossa nota no Google, dada por mais de 170 tutores que confiam na gente.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<section class="galeria">
+  <div class="container">
+    <div class="titulo">
+      <small>Nossos clientes</small>
+      <h2>Quem já é da casa</h2>
+      <p>Um pouco do dia a dia na Beagá Pet: brincadeiras, atividades e muito carinho com quem passa o dia ou se hospeda com a gente.</p>
+    </div>
+    <div class="fotos">
+      <figure class="surge"><img src="fotos/insta-yorkshire.jpg" alt="Cão de pelo preto e caramelo com a língua de fora, feliz" style="object-position:50% 40%"><figcaption>Pura alegria</figcaption></figure>
+      <figure class="surge"><img src="fotos/insta-caramelo-bolinha.jpg" alt="Cão caramelo deitado ao lado de uma bolinha de tênis" style="object-position:60% 40%"><figcaption>Hora da bolinha</figcaption></figure>
+      <figure class="surge"><img src="fotos/insta-collie.jpg" alt="Border collie preto e branco sorrindo" style="object-position:60% 30%"><figcaption>Sorriso de hóspede</figcaption></figure>
+      <figure class="surge"><img src="fotos/insta-brinquedo.jpg" alt="Cão peludo mordendo um brinquedo" style="object-position:40% 50%"><figcaption>Brinquedo novo</figcaption></figure>
+      <figure class="surge"><img src="fotos/insta-desafio.jpg" alt="Cão preto comendo em um comedouro interativo" style="object-position:60% 50%"><figcaption>Desafio do dia</figcaption></figure>
+      <figure class="surge"><img src="fotos/insta-enriquecimento.jpg" alt="Atividade de enriquecimento ambiental com cones e bandejas coloridas" style="object-position:50% 60%"><figcaption>Enriquecimento ambiental</figcaption></figure>
+    </div>
+    <div style="text-align:center;margin-top:2.4rem">
+      <a href="https://www.instagram.com/beagapet/" target="_blank" rel="noopener" class="btn btn-roxo"><svg><use href="#i-insta"/></svg>Veja mais no @beagapet</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HORÁRIOS ===== -->
+<section id="horarios">
+  <div class="container">
+    <div class="titulo">
+      <small>Horário de funcionamento</small>
+      <h2>Quando você pode <em>nos visitar</em></h2>
+    </div>
+    <div class="horarios-grid">
+      <div class="cartao surge">
+        <h3><svg><use href="#i-relogio"/></svg>Loja</h3>
+        <ul class="dias" id="dias">
+          <li data-dia="1"><span>Segunda-feira</span><span>08:00 – 18:00</span></li>
+          <li data-dia="2"><span>Terça-feira</span><span>08:00 – 18:00</span></li>
+          <li data-dia="3"><span>Quarta-feira</span><span>08:00 – 18:00</span></li>
+          <li data-dia="4"><span>Quinta-feira</span><span>08:00 – 18:00</span></li>
+          <li data-dia="5"><span>Sexta-feira</span><span>08:00 – 18:00</span></li>
+          <li data-dia="6"><span>Sábado</span><span>08:00 – 18:00</span></li>
+          <li data-dia="0"><span>Domingo</span><span class="fechado-txt">Fechado</span></li>
+        </ul>
+        <p class="aviso">Para horários de entrada e saída da creche e da hospedagem, fale com a gente pelo telefone. Em feriados o horário pode mudar.</p>
+      </div>
+      <div class="extras">
+        <div class="extra surge"><div class="ic"><svg><use href="#i-caminhao"/></svg></div><div><h3>Entrega</h3><p>Segunda a sábado, das 09:00 às 17:00</p></div></div>
+        <div class="extra roxo surge"><div class="ic"><svg><use href="#i-sacola"/></svg></div><div><h3>Retirada na loja</h3><p>Segunda a sábado, das 09:00 às 17:00</p></div></div>
+        <div class="extra surge"><div class="ic"><svg><use href="#i-fone"/></svg></div><div><h3>Agendamentos</h3><p>Pelo telefone (31) 3309-1074, no horário da loja</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-caixa surge">
+      <div>
+        <h2>Vamos cuidar do seu cão?</h2>
+        <p>Ligue e agende a creche, a hospedagem ou o banho. A gente tira todas as suas dúvidas.</p>
+      </div>
+      <div class="cta-acoes">
+        <a href="tel:+553133091074" class="btn btn-branco"><svg><use href="#i-fone"/></svg>(31) 3309-1074</a>
+        <a href="https://www.instagram.com/beagapet/" target="_blank" rel="noopener" class="btn btn-vazado"><svg><use href="#i-insta"/></svg>Chamar no Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section class="contato" id="contato">
+  <div class="container">
+    <div class="titulo">
+      <small>Contato e localização</small>
+      <h2>Fale com a gente</h2>
+    </div>
+    <div class="contato-grid">
+      <div class="canais surge">
+        <a class="canal" href="tel:+553133091074"><div class="ic"><svg><use href="#i-fone"/></svg></div><div><small>Telefone</small><strong>(31) 3309-1074</strong></div></a>
+        <a class="canal" href="https://www.instagram.com/beagapet/" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-insta"/></svg></div><div><small>Instagram</small><strong>@beagapet</strong></div></a>
+        <a class="canal" href="https://maps.app.goo.gl/BB1GDN2aQr9gDDMN7" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><small>Endereço</small><strong>R. Campina Verde, 905 – Salgado Filho, BH</strong></div></a>
+      </div>
+      <div class="mapa surge">
+        <iframe title="Mapa da Beagá Pet" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Beag%C3%A1+Pet,+R.+Campina+Verde,+905+-+Salgado+Filho,+Belo+Horizonte+-+MG&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="rodape">
+      <a href="#inicio" class="marca">
+        <div class="marca-logo"><img src="logo.png" alt="Logo Beagá Pet" onerror="this.outerHTML='<svg viewBox=&quot;0 0 24 24&quot;><use href=&quot;#i-pata&quot;/></svg>'"></div>
+        <span>Beagá <b>Pet</b></span>
+      </a>
+      <p>Creche canina · Hospedagem · Banho &amp; Tosa</p>
+      <p>R. Campina Verde, 905 – Salgado Filho, BH · (31) 3309-1074</p>
+    </div>
+    <small>© <span id="ano"></span> Beagá Pet. Cuidado, saúde, diversão e estética.</small>
+  </div>
+</footer>
+
+<a class="flutuante" href="tel:+553133091074" aria-label="Ligar para a Beagá Pet"><svg><use href="#i-fone"/></svg></a>
+
+<script>
+  // Aberto/fechado e dia de hoje (horário de Brasília)
+  (function(){
+    const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+    const dia = agora.getDay(), min = agora.getHours()*60 + agora.getMinutes();
+    document.querySelector('#dias li[data-dia="'+dia+'"]')?.classList.add('hoje');
+    const aberto = dia !== 0 && min >= 480 && min < 1080;
+    const st = document.getElementById('status'), sub = document.getElementById('status-sub');
+    if(aberto){ st.textContent = 'Aberto agora'; sub.textContent = 'Fecha às 18h'; }
+    else{
+      document.getElementById('ponto').classList.add('fechado');
+      st.textContent = 'Fechado agora';
+      if(dia === 0) sub.textContent = 'Abre amanhã às 8h';
+      else if(min >= 1080) sub.textContent = dia === 6 ? 'Abre segunda às 8h' : 'Abre amanhã às 8h';
+      else sub.textContent = 'Abre hoje às 8h';
+    }
+    document.getElementById('ano').textContent = agora.getFullYear();
+  })();
+
+  // Elementos aparecem ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visivel'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.surge').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
