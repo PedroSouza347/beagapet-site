@@ -441,12 +441,12 @@
     </div>
     <p class="troca"><span class="ponto-troca"></span>Fotos do dia · novas fotos todo dia às 13h</p>
     <div class="fotos" id="fotos-do-dia">
-      <figure class="surge"><img src="fotos/insta-yorkshire.jpg" alt="Cão de pelo preto e caramelo com a língua de fora, feliz" style="object-position:50% 40%"><figcaption>Pura alegria</figcaption></figure>
-      <figure class="surge"><img src="fotos/insta-caramelo-bolinha.jpg" alt="Cão caramelo deitado ao lado de uma bolinha de tênis" style="object-position:60% 40%"><figcaption>Hora da bolinha</figcaption></figure>
-      <figure class="surge"><img src="fotos/insta-collie.jpg" alt="Border collie preto e branco sorrindo" style="object-position:60% 30%"><figcaption>Sorriso de hóspede</figcaption></figure>
-      <figure class="surge"><img src="fotos/insta-brinquedo.jpg" alt="Cão peludo mordendo um brinquedo" style="object-position:40% 50%"><figcaption>Brinquedo novo</figcaption></figure>
-      <figure class="surge"><img src="fotos/insta-desafio.jpg" alt="Cão preto comendo em um comedouro interativo" style="object-position:60% 50%"><figcaption>Desafio do dia</figcaption></figure>
-      <figure class="surge"><img src="fotos/insta-enriquecimento.jpg" alt="Atividade de enriquecimento ambiental com cones e bandejas coloridas" style="object-position:50% 60%"><figcaption>Enriquecimento ambiental</figcaption></figure>
+      <figure><img src="fotos/insta-collie-sorriso.jpg" alt="Border collie branco e preto sorrindo de língua de fora" style="object-position:50% 35%"><figcaption>Sorriso de orelha a orelha</figcaption></figure>
+      <figure><img src="fotos/insta-ossinho.jpg" alt="Cão de pelo caramelo mordendo um ossinho" style="object-position:50% 40%"><figcaption>Hora do ossinho</figcaption></figure>
+      <figure><img src="fotos/insta-collie-olho-azul.jpg" alt="Border collie preto e branco de olhos azuis no pátio" style="object-position:50% 40%"><figcaption>Olhar de quem quer brincar</figcaption></figure>
+      <figure><img src="fotos/insta-alegria.jpg" alt="Cão branco sorrindo de boca aberta" style="object-position:50% 50%"><figcaption>Pura alegria</figcaption></figure>
+      <figure><img src="fotos/insta-petisco.jpg" alt="Dachshund preto e caramelo ganhando um petisco" style="object-position:50% 35%"><figcaption>Petisco merecido</figcaption></figure>
+      <figure><img src="fotos/insta-caramelo-bolinha.jpg" alt="Cão caramelo deitado com uma bolinha de tênis" style="object-position:50% 45%"><figcaption>Hora da bolinha</figcaption></figure>
     </div>
     <div style="text-align:center;margin-top:2.4rem">
       <a href="https://www.instagram.com/beagapet/" target="_blank" rel="noopener" class="btn btn-roxo"><svg><use href="#i-insta"/></svg>Veja mais no @beagapet</a>
@@ -561,19 +561,21 @@
   // ===== Fotos do dia: trocam todo dia às 13h (horário de Brasília) =====
   // Para adicionar fotos: coloque o arquivo em fotos/ e acrescente uma linha aqui.
   // "alta: true" = foto em pé, que pode ocupar os quadros altos da galeria.
+  // "soAlta: true" = foto muito estreita, que só aparece nos quadros altos.
   const FOTOS = [
-    { src:'fotos/insta-yorkshire.jpg',        leg:'Pura alegria',            pos:'50% 40%', alta:true, alt:'Cão de pelo preto e caramelo com a língua de fora, feliz' },
-    { src:'fotos/insta-brinquedo.jpg',        leg:'Brinquedo novo',          pos:'40% 50%', alta:true, alt:'Cão peludo mordendo um brinquedo' },
-    { src:'fotos/parquinho.jpg',              leg:'Hora do recreio',         pos:'50% 60%', alta:true, alt:'Cão no parquinho da creche' },
-    { src:'fotos/bolinha.jpg',                leg:'Bolinha é vida',          pos:'50% 50%', alta:true, alt:'Border collie com bolinha de tênis no pátio' },
-    { src:'fotos/shrek.jpg',                  leg:'Sorriso do Shrek',        pos:'50% 35%', alta:true, alt:'Shrek sorrindo' },
-    { src:'fotos/caramelo.jpg',               leg:'Sorriso caramelo',        pos:'50% 38%', alta:true, alt:'Cão caramelo sorrindo' },
-    { src:'fotos/soneca.jpg',                 leg:'Soneca merecida',         pos:'50% 40%', alta:true, alt:'Cão descansando na caminha' },
-    { src:'fotos/dupla.jpg',                  leg:'Dupla de banho tomado',   pos:'50% 45%', alta:true, alt:'Spitz e shih tzu juntinhos' },
-    { src:'fotos/insta-caramelo-bolinha.jpg', leg:'Hora da bolinha',         pos:'60% 40%', alt:'Cão caramelo deitado ao lado de uma bolinha de tênis' },
-    { src:'fotos/insta-collie.jpg',           leg:'Sorriso de hóspede',      pos:'60% 30%', alt:'Border collie preto e branco sorrindo' },
-    { src:'fotos/insta-desafio.jpg',          leg:'Desafio do dia',          pos:'60% 50%', alt:'Cão preto comendo em um comedouro interativo' },
-    { src:'fotos/insta-enriquecimento.jpg',   leg:'Enriquecimento ambiental',pos:'50% 60%', alt:'Atividade de enriquecimento ambiental com cones e bandejas coloridas' },
+    { src:'fotos/insta-collie-sorriso.jpg', leg:'Sorriso de orelha a orelha', pos:'50% 38%', alta:true, alt:'Border collie branco e preto sorrindo de língua de fora' },
+    { src:'fotos/insta-collie-brinquedo.jpg', leg:'Brinquedo favorito', pos:'45% 40%', alta:true, alt:'Border collie deitado com um brinquedo azul' },
+    { src:'fotos/insta-collie-olho-azul.jpg', leg:'Olhar de quem quer brincar', pos:'50% 40%', alta:true, alt:'Border collie preto e branco de olhos azuis no pátio' },
+    { src:'fotos/insta-espera.jpg', leg:'Esperando a turma', pos:'50% 22%', alta:true, alt:'Cão claro debruçado na beirada, olhando para a câmera' },
+    { src:'fotos/insta-ossinho.jpg', leg:'Hora do ossinho', pos:'50% 35%', alta:true, alt:'Cão de pelo caramelo mordendo um ossinho' },
+    { src:'fotos/insta-petisco.jpg', leg:'Petisco merecido', pos:'50% 35%', alta:true, alt:'Dachshund preto e caramelo ganhando um petisco' },
+    { src:'fotos/insta-bulldog.jpg', leg:'Dono da bolinha', pos:'50% 60%', alta:true, alt:'Bulldog deitado com uma bolinha laranja' },
+    { src:'fotos/insta-shihtzu.jpg', leg:'Pose para a foto', pos:'50% 40%', alta:true, soAlta:true, alt:'Shih tzu de pelo claro olhando para a câmera' },
+    { src:'fotos/insta-charme.jpg', leg:'Charme de sobra', pos:'50% 40%', alta:true, alt:'Cão tricolor de perfil, com coleira verde' },
+    { src:'fotos/insta-alegria.jpg', leg:'Pura alegria', pos:'50% 50%', alta:true, soAlta:true, alt:'Cão branco sorrindo de boca aberta' },
+    { src:'fotos/insta-recreio.jpg', leg:'Recreio animado', pos:'50% 50%', alta:true, alt:'Cão branco de língua de fora no recreio com outros cães' },
+    { src:'fotos/insta-brinquedo.jpg', leg:'Brinquedo novo', pos:'40% 42%', alta:true, alt:'Cão peludo mordendo um brinquedo' },
+    { src:'fotos/insta-caramelo-bolinha.jpg', leg:'Hora da bolinha', pos:'50% 45%', alta:false, alt:'Cão caramelo deitado com uma bolinha de tênis' },
   ];
   const HORA_TROCA_UTC = 16; // 13h em Brasília = 16h UTC
 
@@ -590,7 +592,7 @@
   function fotosDoDia(){
     const dia = Math.floor((Date.now() - HORA_TROCA_UTC * 3600e3) / 86400e3);
     const altas = embaralhar(POOL.filter(f => f.alta), dia * 7919 + 1).slice(0, 2);
-    const resto = embaralhar(POOL.filter(f => !altas.includes(f)), dia * 104729 + 3).slice(0, 6 - altas.length);
+    const resto = embaralhar(POOL.filter(f => !altas.includes(f) && !f.soAlta), dia * 104729 + 3).slice(0, 6 - altas.length);
     const ordem = altas.length === 2 ? [altas[0], resto[0], resto[1], altas[1], resto[2], resto[3]] : [...altas, ...resto];
     document.getElementById('fotos-do-dia').innerHTML = ordem.map(f => {
       const img = `<img src="${esc(f.src)}" alt="${esc(f.alt)}" style="object-position:${esc(f.pos || '50% 50%')}" loading="lazy"><figcaption>${esc(f.leg)}</figcaption>`;
