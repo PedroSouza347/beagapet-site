@@ -148,6 +148,7 @@
   .troca{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;color:var(--roxo);margin:-2rem 0 1.4rem}
   .ponto-troca{width:10px;height:10px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 4px rgba(240,140,48,.25)}
   .fotos figure img{animation:aparece .6s ease both}
+  .fotos figure a{display:block;width:100%;height:100%}
   @keyframes aparece{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
   .fotos figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);padding:.3rem .8rem;border-radius:999px;font-weight:800;font-size:.85rem;color:var(--roxo-escuro);box-shadow:0 6px 14px -8px rgba(63,42,79,.6)}
   .fotos figure:nth-child(1),.fotos figure:nth-child(4){grid-row:span 2}
@@ -583,19 +584,35 @@
     for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let POOL = FOTOS;
+
   function fotosDoDia(){
     const dia = Math.floor((Date.now() - HORA_TROCA_UTC * 3600e3) / 86400e3);
-    const altas = embaralhar(FOTOS.filter(f => f.alta), dia * 7919 + 1).slice(0, 2);
-    const resto = embaralhar(FOTOS.filter(f => !altas.includes(f)), dia * 104729 + 3).slice(0, 4);
-    const ordem = [altas[0], resto[0], resto[1], altas[1], resto[2], resto[3]];
-    document.getElementById('fotos-do-dia').innerHTML = ordem.map(f =>
-      `<figure><img src="${f.src}" alt="${f.alt}" style="object-position:${f.pos}" loading="lazy"><figcaption>${f.leg}</figcaption></figure>`
-    ).join('');
+    const altas = embaralhar(POOL.filter(f => f.alta), dia * 7919 + 1).slice(0, 2);
+    const resto = embaralhar(POOL.filter(f => !altas.includes(f)), dia * 104729 + 3).slice(0, 6 - altas.length);
+    const ordem = altas.length === 2 ? [altas[0], resto[0], resto[1], altas[1], resto[2], resto[3]] : [...altas, ...resto];
+    document.getElementById('fotos-do-dia').innerHTML = ordem.map(f => {
+      const img = `<img src="${esc(f.src)}" alt="${esc(f.alt)}" style="object-position:${esc(f.pos || '50% 50%')}" loading="lazy"><figcaption>${esc(f.leg)}</figcaption>`;
+      return f.link
+        ? `<figure><a href="${esc(f.link)}" target="_blank" rel="noopener" aria-label="Ver no Instagram">${img}</a></figure>`
+        : `<figure>${img}</figure>`;
+    }).join('');
     // Se a página ficar aberta, troca sozinha quando der 13h
     const proxima = (dia + 1) * 86400e3 + HORA_TROCA_UTC * 3600e3;
-    setTimeout(fotosDoDia, proxima - Date.now() + 1000);
+    clearTimeout(fotosDoDia.t);
+    fotosDoDia.t = setTimeout(fotosDoDia, proxima - Date.now() + 1000);
   }
   fotosDoDia();
+
+  // Fotos trazidas pelo robô do Instagram (fotos/instagram.json, atualizado todo dia às 13h)
+  fetch('fotos/instagram.json?d=' + Math.floor((Date.now() - HORA_TROCA_UTC * 3600e3) / 86400e3))
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      const lista = (j && j.fotos || []).map(f => ({ ...f, alta: true }));
+      if(lista.length >= 6){ POOL = lista; fotosDoDia(); }
+    })
+    .catch(() => {});
 
   // Elementos aparecem ao rolar
   const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visivel'); io.unobserve(e.target); } }), {threshold:.12});

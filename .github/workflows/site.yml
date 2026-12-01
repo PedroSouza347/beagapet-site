@@ -1,0 +1,83 @@
+name: Atualizar e publicar o site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 16 * * *" # todo dia às 13h de Brasília (16h UTC)
+  workflow_dispatch: # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    name: Buscar fotos do Instagram
+    # Em um push comum só publica o site; o robô roda no horário agendado ou pelo botão.
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    env:
+      TEM_PAT: ${{ secrets.GH_PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rodar o robô
+        id: robo
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_QTD: ${{ vars.IG_QTD }}
+          IG_TIPOS: ${{ vars.IG_TIPOS }}
+          IG_HASHTAG: ${{ vars.IG_HASHTAG }}
+          IG_EXCLUIR: ${{ vars.IG_EXCLUIR }}
+        run: python scripts/instagram.py
+
+      - name: Guardar o token renovado
+        if: steps.robo.outputs.novo_token != '' && env.TEM_PAT == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          NOVO_TOKEN: ${{ steps.robo.outputs.novo_token }}
+        run: gh secret set IG_TOKEN --body "$NOVO_TOKEN" --repo "$GITHUB_REPOSITORY"
+
+      - name: Salvar as fotos novas no repositório
+        run: |
+          git add -A fotos/instagram fotos/instagram.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nenhuma foto nova hoje."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fotos do Instagram atualizadas em $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git push
+
+  publicar:
+    name: Publicar no GitHub Pages
+    needs: instagram
+    if: always() && (needs.instagram.result == 'success' || needs.instagram.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

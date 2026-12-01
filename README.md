@@ -54,6 +54,10 @@ O site é voltado para tutores que procuram **creche canina**, **hospedagem** e 
 beagapet-site/
 ├── index.html      # página completa (HTML + CSS + JS)
 ├── logo.png        # logo da loja (foto de perfil do Instagram)
+├── scripts/
+│   └── instagram.py   # robô que busca as fotos do Instagram
+├── .github/workflows/
+│   └── site.yml       # agenda o robô (13h) e publica o site
 ├── fotos/          # fotos dos cães usadas no site
 │   ├── parquinho.jpg, bolinha.jpg, dupla.jpg, soneca.jpg, shrek.jpg, caramelo.jpg
 │   └── insta-*.jpg # fotos tiradas do Instagram da loja (galeria)
@@ -82,9 +86,56 @@ Todo o conteúdo fica no `index.html`. Os pontos mais comuns:
 - **Fotos:** substitua os arquivos em `fotos/` mantendo o mesmo nome, ou troque o `src` das imagens.
 - **Textos dos serviços:** cada serviço é um bloco `<article class="servico">` com os ids `creche`, `hospedagem` e `banho`.
 
+## 🤖 Robô do Instagram
+
+Todo dia às **13h (horário de Brasília)** um robô do GitHub Actions ([`.github/workflows/site.yml`](.github/workflows/site.yml) + [`scripts/instagram.py`](scripts/instagram.py)):
+
+1. busca os posts mais recentes da **@beagapet** pela API oficial do Instagram;
+2. **pula artes de promoção e avisos** (legendas com "Black Friday", "promoção", "desconto", "vagas", "feriado", "aniversário", "sorteio"…);
+3. baixa até 12 fotos para `fotos/instagram/` e gera `fotos/instagram.json`;
+4. salva no repositório e publica o site.
+
+A galeria "Quem já é da casa" passa a sortear as fotos do dia entre essas, e cada foto abre o post original no Instagram. Enquanto o robô não estiver configurado (ou se trouxer menos de 6 fotos), a galeria continua usando as fotos fixas da lista `FOTOS` do `index.html`.
+
+### Configuração (feita uma vez, pelo dono da conta @beagapet)
+
+**1. Conta profissional no Instagram**
+No app do Instagram: *Configurações e privacidade → Tipo de conta e ferramentas → Mudar para conta profissional* (Empresa). Se já for, pule.
+
+**2. Criar o app na Meta e gerar o token**
+1. Acesse [developers.facebook.com](https://developers.facebook.com/) e entre com a conta ligada à loja.
+2. *Meus apps → Criar app*, e escolha o caso de uso **"Gerenciar mensagens e conteúdo no Instagram"** (API do Instagram).
+3. No painel do app: *Casos de uso → Instagram → Configuração da API com login do Instagram*.
+4. Em **"Gerar tokens de acesso"**, clique em *Adicionar conta*, entre com a **@beagapet** e autorize (a permissão necessária é `instagram_business_basic`). Se o Instagram pedir, aceite o convite de testador do app.
+5. Clique em **Gerar token** e copie o valor. Ele vale 60 dias.
+
+**3. Guardar o token no GitHub**
+No repositório: *Settings → Secrets and variables → Actions → New repository secret*
+- **Name:** `IG_TOKEN`
+- **Secret:** o token copiado
+
+**4. Testar**
+*Actions → "Atualizar e publicar o site" → Run workflow.* Em cerca de 1 minuto a galeria já mostra as fotos do Instagram.
+
+**5. Renovação do token (recomendado)**
+O robô renova o token sozinho a cada execução. Para que ele consiga **guardar** o token renovado no GitHub, crie um token pessoal do GitHub:
+*foto de perfil → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*, com acesso **só ao repositório `beagapet-site`** e a permissão **Secrets: Read and write**. Salve como secret `GH_PAT`, do mesmo jeito do passo 3.
+Sem o `GH_PAT`, gere um token novo no passo 2 a cada ~60 dias. Se o token vencer, o GitHub envia um e-mail avisando que o robô falhou, e o site continua no ar com as últimas fotos.
+
+### Ajustes opcionais
+
+Em *Settings → Secrets and variables → Actions → aba Variables*:
+
+| Variável | Para que serve | Exemplo |
+|---|---|---|
+| `IG_HASHTAG` | Usa **só** posts com essa hashtag na legenda (a loja escolhe o que vai para o site) | `#nosite` |
+| `IG_EXCLUIR` | Troca a lista de palavras que fazem um post ser pulado | `promoção,desconto,vagas` |
+| `IG_QTD` | Quantas fotos o robô mantém | `12` |
+| `IG_TIPOS` | Tipos de post aceitos | `IMAGE,CAROUSEL_ALBUM` (sem vídeos) |
+
 ## Publicação
 
-O site é publicado pelo **GitHub Pages** a partir da branch `main`, na raiz do repositório. Qualquer alteração enviada para a `main` atualiza o site em cerca de um minuto.
+O site é publicado pelo **GitHub Pages** usando o GitHub Actions (workflow [`site.yml`](.github/workflows/site.yml)). Qualquer alteração enviada para a `main` atualiza o site em cerca de um minuto, e o robô do Instagram publica uma versão nova todo dia às 13h.
 
 ---
 
