@@ -43,13 +43,13 @@ def tem_palavra(texto, palavras):
 
 
 def obter_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "beagapet-site-bot"})
+    req = urllib.request.Request(url, headers={"User-Agent": "beagapet-bot"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 
 def baixar(url, destino):
-    req = urllib.request.Request(url, headers={"User-Agent": "beagapet-site-bot"})
+    req = urllib.request.Request(url, headers={"User-Agent": "beagapet-bot"})
     with urllib.request.urlopen(req, timeout=60) as r:
         dados = r.read()
     if len(dados) < 1000:

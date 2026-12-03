@@ -4,7 +4,7 @@ Site da **Beagá Pet**, espaço pet completo especializado em bem-estar e cuidad
 
 O site é voltado para tutores que procuram **creche canina**, **hospedagem** e **banho & tosa**, e reúne em uma página os serviços, o horário de funcionamento e os canais de atendimento.
 
-🔗 **Acesse:** https://pedrosouza347.github.io/beagapet-site/
+🔗 **Acesse:** https://pedrosouza347.github.io/beagapet/
 
 ---
 
@@ -51,7 +51,7 @@ O site é voltado para tutores que procuram **creche canina**, **hospedagem** e 
 ## Estrutura
 
 ```
-beagapet-site/
+beagapet/
 ├── index.html      # página completa (HTML + CSS + JS)
 ├── logo.png        # logo da loja (foto de perfil do Instagram)
 ├── scripts/
@@ -119,7 +119,7 @@ No repositório: *Settings → Secrets and variables → Actions → New reposit
 
 **5. Renovação do token (recomendado)**
 O robô renova o token sozinho a cada execução. Para que ele consiga **guardar** o token renovado no GitHub, crie um token pessoal do GitHub:
-*foto de perfil → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*, com acesso **só ao repositório `beagapet-site`** e a permissão **Secrets: Read and write**. Salve como secret `GH_PAT`, do mesmo jeito do passo 3.
+*foto de perfil → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*, com acesso **só ao repositório `beagapet`** e a permissão **Secrets: Read and write**. Salve como secret `GH_PAT`, do mesmo jeito do passo 3.
 Sem o `GH_PAT`, gere um token novo no passo 2 a cada ~60 dias. Se o token vencer, o GitHub envia um e-mail avisando que o robô falhou, e o site continua no ar com as últimas fotos.
 
 ### Ajustes opcionais
