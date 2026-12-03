@@ -207,11 +207,6 @@
   footer p{opacity:.85}
   footer small{display:block;text-align:center;margin-top:2rem;opacity:.6}
 
-  /* Botão fixo do WhatsApp */
-  .flutuante{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px -6px rgba(37,211,102,.8);transition:transform .2s}
-  .flutuante:hover{transform:scale(1.08)}
-  .flutuante svg{width:28px;height:28px;fill:#fff}
-
   /* Aparecer ao rolar */
   .surge{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
   .surge.visivel{opacity:1;transform:none}
@@ -263,7 +258,6 @@
   <symbol id="i-caminhao" viewBox="0 0 24 24"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4zM6 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm13.5-9 2 2.5H17V9.5h2.5zM18 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
   <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M18 6h-2a4 4 0 0 0-8 0H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6-2a2 2 0 0 1 2 2h-4a2 2 0 0 1 2-2zm6 16H6V8h2v2h2V8h4v2h2V8h2v12z"/></symbol>
   <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></symbol>
-  <symbol id="i-whats" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></symbol>
 </svg>
 
 <header>
@@ -284,7 +278,7 @@
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <a href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Beag%C3%A1%20Pet." target="_blank" rel="noopener" class="btn btn-laranja"><svg><use href="#i-whats"/></svg>Agendar no WhatsApp</a>
+    <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>Ligar e agendar</a>
   </div>
 </header>
 
@@ -302,7 +296,7 @@
         <a href="#banho"><svg><use href="#i-gota"/></svg>Banho &amp; Tosa</a>
       </div>
       <div class="hero-acoes">
-        <a href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Beag%C3%A1%20Pet." target="_blank" rel="noopener" class="btn btn-laranja"><svg><use href="#i-whats"/></svg>Agendar pelo WhatsApp</a>
+        <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>Ligar e agendar</a>
         <a href="#servicos" class="btn btn-contorno">Conhecer os serviços</a>
       </div>
     </div>
@@ -351,7 +345,7 @@
           <li>Menos tédio e menos bagunça em casa</li>
         </ul>
         <p class="para-quem"><b>Ideal para</b> quem trabalha fora e não quer deixar o cão sozinho o dia todo.</p>
-        <a href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20creche%20canina." target="_blank" rel="noopener" class="btn btn-laranja"><svg><use href="#i-whats"/></svg>Quero conhecer a creche</a>
+        <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>Quero conhecer a creche</a>
       </div>
     </article>
 
@@ -371,7 +365,7 @@
           <li>Equipe que conhece o jeitinho de cada cão</li>
         </ul>
         <p class="para-quem"><b>Ideal para</b> viagens, mudanças, feriados ou qualquer imprevisto.</p>
-        <a href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20reservar%20uma%20hospedagem%20para%20o%20meu%20c%C3%A3o." target="_blank" rel="noopener" class="btn btn-roxo"><svg><use href="#i-whats"/></svg>Reservar hospedagem</a>
+        <a href="tel:+553133091074" class="btn btn-roxo"><svg><use href="#i-fone"/></svg>Reservar hospedagem</a>
       </div>
     </article>
 
@@ -391,7 +385,7 @@
           <li>Dá pra combinar com a creche: ele brinca e volta de banho tomado</li>
         </ul>
         <p class="para-quem"><b>Ideal para</b> manter a higiene em dia e o pet sempre bonito.</p>
-        <a href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20banho." target="_blank" rel="noopener" class="btn btn-laranja"><svg><use href="#i-whats"/></svg>Agendar banho</a>
+        <a href="tel:+553133091074" class="btn btn-laranja"><svg><use href="#i-fone"/></svg>Agendar banho</a>
       </div>
     </article>
   </div>
@@ -405,7 +399,7 @@
       <h2>É simples deixar seu cão <em>com a gente</em></h2>
     </div>
     <div class="passos">
-      <div class="passo surge"><h3>Fale com a gente</h3><p>Chame no WhatsApp, ligue ou mande um direct no Instagram. Contamos como funcionam a creche, a hospedagem e o banho, e tiramos suas dúvidas.</p></div>
+      <div class="passo surge"><h3>Fale com a gente</h3><p>Ligue para a loja ou mande um direct no Instagram. Contamos como funcionam a creche, a hospedagem e o banho, e tiramos suas dúvidas.</p></div>
       <div class="passo surge"><h3>Agende o dia</h3><p>Combine a melhor data. Traga seu cão e conte sobre a rotina, a alimentação e o jeitinho dele.</p></div>
       <div class="passo surge"><h3>Fique tranquilo</h3><p>Seu pet fica em boas mãos. Na hora de buscar, ele volta pra casa cuidado, limpinho e feliz.</p></div>
     </div>
@@ -473,12 +467,12 @@
           <li data-dia="6"><span>Sábado</span><span>08:00 – 18:00</span></li>
           <li data-dia="0"><span>Domingo</span><span class="fechado-txt">Fechado</span></li>
         </ul>
-        <p class="aviso">Para horários de entrada e saída da creche e da hospedagem, fale com a gente pelo WhatsApp. Em feriados o horário pode mudar.</p>
+        <p class="aviso">Para horários de entrada e saída da creche e da hospedagem, ligue para a loja. Em feriados o horário pode mudar.</p>
       </div>
       <div class="extras">
         <div class="extra surge"><div class="ic"><svg><use href="#i-caminhao"/></svg></div><div><h3>Entrega</h3><p>Segunda a sábado, das 09:00 às 17:00</p></div></div>
         <div class="extra roxo surge"><div class="ic"><svg><use href="#i-sacola"/></svg></div><div><h3>Retirada na loja</h3><p>Segunda a sábado, das 09:00 às 17:00</p></div></div>
-        <a class="extra surge" href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Beag%C3%A1%20Pet." target="_blank" rel="noopener" style="text-decoration:none"><div class="ic"><svg><use href="#i-whats"/></svg></div><div><h3>Agendamentos</h3><p>Pelo WhatsApp (31) 3309-1074, no horário da loja</p></div></a>
+        <a class="extra surge" href="tel:+553133091074" style="text-decoration:none"><div class="ic"><svg><use href="#i-fone"/></svg></div><div><h3>Agendamentos</h3><p>Pelo telefone (31) 3309-1074, no horário da loja</p></div></a>
       </div>
     </div>
   </div>
@@ -490,10 +484,10 @@
     <div class="cta-caixa surge">
       <div>
         <h2>Vamos cuidar do seu cão?</h2>
-        <p>Chame no WhatsApp e agende a creche, a hospedagem ou o banho. A gente tira todas as suas dúvidas.</p>
+        <p>Ligue e agende a creche, a hospedagem ou o banho. A gente tira todas as suas dúvidas.</p>
       </div>
       <div class="cta-acoes">
-        <a href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Beag%C3%A1%20Pet." target="_blank" rel="noopener" class="btn btn-branco"><svg><use href="#i-whats"/></svg>Agendar no WhatsApp</a>
+        <a href="tel:+553133091074" class="btn btn-branco"><svg><use href="#i-fone"/></svg>Ligar e agendar</a>
         <a href="https://www.instagram.com/beagapet/" target="_blank" rel="noopener" class="btn btn-vazado"><svg><use href="#i-insta"/></svg>Chamar no Instagram</a>
       </div>
     </div>
@@ -509,7 +503,6 @@
     </div>
     <div class="contato-grid">
       <div class="canais surge">
-        <a class="canal" href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Beag%C3%A1%20Pet." target="_blank" rel="noopener"><div class="ic" style="background:#25D366"><svg><use href="#i-whats"/></svg></div><div><small>WhatsApp · agendamentos</small><strong>(31) 3309-1074</strong></div></a>
         <a class="canal" href="tel:+553133091074"><div class="ic"><svg><use href="#i-fone"/></svg></div><div><small>Telefone</small><strong>(31) 3309-1074</strong></div></a>
         <a class="canal" href="https://www.instagram.com/beagapet/" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-insta"/></svg></div><div><small>Instagram</small><strong>@beagapet</strong></div></a>
         <a class="canal" href="https://maps.app.goo.gl/BB1GDN2aQr9gDDMN7" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><small>Endereço</small><strong>R. Campina Verde, 905 – Salgado Filho, BH</strong></div></a>
@@ -537,7 +530,6 @@
   </div>
 </footer>
 
-<a class="flutuante" href="https://wa.me/553133091074?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Beag%C3%A1%20Pet." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp da Beagá Pet"><svg><use href="#i-whats"/></svg></a>
 
 <script>
   // Aberto/fechado e dia de hoje (horário de Brasília)
